@@ -14,15 +14,15 @@ import { QueueStatusPage } from './pages/customer/QueueStatusPage';
 import { QueueDisplayPage } from './pages/customer/QueueDisplayPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { AdminDepartments } from './pages/admin/DepartmentsPage';
+import { AdminDoctors } from './pages/admin/DoctorsPage';
+import { AdminCounters } from './pages/admin/CountersPage';
+import { AdminStaff } from './pages/admin/StaffPage';
+import { AdminReports } from './pages/admin/ReportsPage';
 import {
-  AdminDepartments,
-  AdminDoctors,
-  AdminCounters,
-  AdminStaff,
   AdminCustomers,
   AdminTokens,
   AdminQueue,
-  AdminReports,
   AdminSettings,
 } from './pages/admin/AdminManagementPages';
 import { StaffDashboard } from './pages/staff/StaffDashboard';
