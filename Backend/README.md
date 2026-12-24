@@ -183,3 +183,13 @@ Unit tests cover:
 - Staff counter/department authorization
 - Complete (`SERVING` -> `COMPLETED`) and Skip (`SERVING` -> `SKIPPED`) transitions
 - BCrypt password hashing & JWT generation/validation
+- DTO Jakarta Bean Validation constraints & token number formatting
+
+---
+
+## Interactive API Documentation (OpenAPI / Swagger UI)
+
+When the backend is running on `http://localhost:8080`:
+
+- **Swagger UI:** `http://localhost:8080/swagger-ui/index.html`
+- **OpenAPI 3 JSON Spec:** `http://localhost:8080/v3/api-docs`
