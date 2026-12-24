@@ -58,6 +58,9 @@ public class SecurityConfig {
                         // Public Auth endpoint
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 
+                        // OpenAPI / Swagger UI documentation
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+
                         // Public Customer read endpoints (no login required)
                         .requestMatchers(HttpMethod.GET, "/api/departments", "/api/departments/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/doctors", "/api/doctors/**").permitAll()
