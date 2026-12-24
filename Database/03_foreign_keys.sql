@@ -98,6 +98,69 @@ CALL add_fk_if_missing(
   'token_settings', 'fk_token_settings_department',
   'FOREIGN KEY (department_id) REFERENCES departments (department_id) ON DELETE CASCADE ON UPDATE CASCADE'
 );
-
 -- Clean up temporary helper procedure
 DROP PROCEDURE IF EXISTS add_fk_if_missing;
+LTER TABLE doctors
+  ADD CONSTRAINT fk_doctors_department
+    FOREIGN KEY (department_id) REFERENCES departments (department_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE;
+
+-- Counters -> Departments
+ALTER TABLE counters
+  ADD CONSTRAINT fk_counters_department
+    FOREIGN KEY (department_id) REFERENCES departments (department_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE;
+
+-- Staff -> Users, Counters, Departments
+ALTER TABLE staff
+  ADD CONSTRAINT fk_staff_user
+    FOREIGN KEY (user_id) REFERENCES users (user_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_staff_counter
+    FOREIGN KEY (counter_id) REFERENCES counters (counter_id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_staff_department
+    FOREIGN KEY (department_id) REFERENCES departments (department_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE;
+
+-- Tokens -> Patients, Departments, Doctors, Counters
+ALTER TABLE tokens
+  ADD CONSTRAINT fk_tokens_patient
+    FOREIGN KEY (patient_id) REFERENCES patients (patient_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_tokens_department
+    FOREIGN KEY (department_id) REFERENCES departments (department_id)
+    ON DELETE RESTRICT
+    ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_tokens_doctor
+    FOREIGN KEY (doctor_id) REFERENCES doctors (doctor_id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_tokens_counter
+    FOREIGN KEY (counter_id) REFERENCES counters (counter_id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE;
+
+-- Queue History -> Tokens, Staff
+ALTER TABLE queue_history
+  ADD CONSTRAINT fk_queue_history_token
+    FOREIGN KEY (token_id) REFERENCES tokens (token_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE,
+  ADD CONSTRAINT fk_queue_history_staff
+    FOREIGN KEY (staff_id) REFERENCES staff (staff_id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE;
+
+-- Token Settings -> Departments
+ALTER TABLE token_settings
+  ADD CONSTRAINT fk_token_settings_department
+    FOREIGN KEY (department_id) REFERENCES departments (department_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE;
